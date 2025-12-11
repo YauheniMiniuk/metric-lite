@@ -1,0 +1,255 @@
+/* --- Основа модального окна --- */
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modalContent {
+  background-color: #2a2d32;
+  border: 1px solid #444;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 90%;
+  max-width: 500px;
+  color: #d4d4d4;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh; /* Защита от переполнения экрана */
+  overflow-y: auto;
+}
+
+/* --- Заголовок --- */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+}
+
+.modalHeader h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  background-color: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* --- Форма --- */
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* --- Инпуты --- */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  color: #d4d4d4;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: #4a90e2;
+}
+
+.textarea {
+  resize: vertical;
+  font-family: monospace;
+  min-height: 60px;
+}
+
+/* --- Табы (Link Section) --- */
+.linkSection {
+  background-color: rgba(0,0,0,0.2);
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #3c3c3c;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #444;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  color: #d4d4d4;
+}
+
+.activeTab {
+  color: #4a90e2;
+  border-bottom-color: #4a90e2;
+}
+
+/* --- Секция выбора страницы --- */
+.pageSelectorArea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease;
+}
+
+.customLinkArea {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Кнопка "Плюс" рядом с селектом */
+.plusBtn {
+  background-color: #3f51b5;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  width: 38px; /* Высота инпута + паддинги */
+  height: 38px; /* Примерно соответствует высоте select */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.plusBtn:hover {
+  background-color: #5c6bc0;
+}
+
+/* --- Создание страницы (Inline) --- */
+.createPageArea {
+  background-color: #25282c;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px dashed #555;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.confirmBtn {
+  background-color: #2ea043; /* Зеленый */
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.confirmBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  background-color: transparent;
+  border: 1px solid #555;
+  color: #aaa;
+  border-radius: 4px;
+  padding: 0 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cancelBtn:hover {
+  border-color: #888;
+  color: #fff;
+}
+
+/* --- Footer Actions --- */
+.modalActions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modalActions button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.buttonCancel {
+  background-color: #3c3f44;
+  color: #d4d4d4;
+}
+
+.buttonCancel:hover {
+  background-color: #4a4d52;
+}
+
+.buttonPrimary {
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.buttonPrimary:hover {
+  background-color: #357abd;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}

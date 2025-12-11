@@ -1,0 +1,29 @@
+.sidebar {
+  width: 320px;
+  height: 100vh;
+  background: #1a1b1e;
+  color: white;
+  transition: width 0.3s ease;
+  flex-shrink: 0; /* Чтобы не сжимался */
+  display: flex;
+  flex-direction: column;
+}
+
+.collapsed {
+  width: 80px;
+}
+
+.header { padding: 1rem; border-bottom: 1px solid #333; }
+.nav { padding: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+
+.link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: #c1c2c5;
+  text-decoration: none;
+  overflow: hidden; /* Скрываем текст при сворачивании */
+  white-space: nowrap;
+}
+.link:hover { background: #25262b; color: white; }
+.icon { min-width: 24px; margin-right: 1rem; text-align: center; }

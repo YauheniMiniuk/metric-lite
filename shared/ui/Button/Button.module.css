@@ -1,0 +1,21 @@
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+}
+
+.primary { background-color: var(--primary); color: #0b0f19; }
+.primary:hover { background-color: var(--primary-strong); }
+
+.outline { background-color: transparent; border: 1px solid var(--border); color: var(--foreground); }
+.outline:hover { background-color: var(--background-alt); }
+
+.ghost { background-color: transparent; color: var(--foreground); }
+.ghost:hover { background-color: var(--background-alt); }

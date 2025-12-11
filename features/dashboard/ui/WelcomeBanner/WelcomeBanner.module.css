@@ -1,0 +1,19 @@
+.banner {
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1b1e;
+  margin-bottom: 0.5rem;
+}
+
+.name {
+  color: #228be6;
+}
+
+.subtitle {
+  color: #868e96;
+  font-size: 1.1rem;
+}
